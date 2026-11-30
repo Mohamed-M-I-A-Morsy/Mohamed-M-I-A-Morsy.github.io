@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101112">
+<meta name="description" content="ANSYS Fluent CFD optimization of a three-element race-car rear wing: NACA airfoil analysis, three design configurations, aerodynamic efficiency, mesh studies and experimental comparison.">
+<title>Race Car Rear Wing CFD Optimization | Mohamed Morsy</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#101112;--ink:#f7f7f2;--muted:#bcbcb4;--line:#3d3b36;--accent:#FFD400;--panel:#1b1b1b;--panel2:#20201d;--sand:#d6cba4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:radial-gradient(ellipse at 80% 2%,rgba(255,212,0,.055),transparent 36%),var(--paper);color:var(--ink);font:15px/1.65 'DM Sans',Arial,sans-serif}
+a{color:inherit}a:hover{color:var(--accent)}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+.topbar{padding:23px 0;border-bottom:1px solid var(--line);display:flex;gap:20px;align-items:center;justify-content:space-between}
+.brand{font:700 14px 'Space Grotesk',sans-serif;text-decoration:none;letter-spacing:-.015em}
+.back{font-size:13px;text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:9px 14px}
+.eyebrow,.num{font:700 11px 'Space Grotesk',sans-serif;color:var(--accent);letter-spacing:.14em;text-transform:uppercase}
+.hero{padding:68px 0 38px;display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+h1,h2,h3,p{overflow-wrap:break-word}
+.hero h1{font:700 clamp(42px,5.6vw,70px)/1.02 'Space Grotesk',sans-serif;letter-spacing:-.06em;margin:17px 0 22px}
+.lead{font-size:16px;color:#d6d4c9;margin:0 0 22px}
+.pills{display:flex;gap:9px;flex-wrap:wrap}
+.pills span{font-size:11px;font-weight:700;border:1px solid #514d3d;background:#24231e;padding:7px 11px;border-radius:50px}
+.hero-fig{margin:0;background:var(--panel);border:1px solid var(--line);padding:9px}
+.hero-fig img{width:100%;display:block;height:auto}
+.hero-fig figcaption{font-size:11px;color:var(--muted);margin-top:8px;padding:0 5px 4px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0 48px}
+.stat{padding:22px 18px;border-right:1px solid var(--line)}.stat:first-child{padding-left:0}.stat:last-child{border-right:0}
+.stat span{display:block;color:var(--accent);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.stat strong{display:block;font:700 clamp(20px,2.6vw,30px) 'Space Grotesk';margin-top:8px}
+.stat small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.section{border-top:1px solid var(--line);padding:52px 0 58px}
+.sectionhead{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:27px}
+.sectionhead h2{font:700 clamp(27px,3.8vw,43px)/1.1 'Space Grotesk';letter-spacing:-.047em;margin:8px 0 0}
+.sectionhead p{color:var(--muted);font-size:13px;max-width:420px;margin:0}
+.prose{color:#d0cec3;max-width:910px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);padding:24px;min-width:0}
+.card h3{font:600 19px 'Space Grotesk',sans-serif;margin:0 0 11px}
+.card p,.card li{font-size:13px;color:#cac8bf;margin:0;line-height:1.75}
+.card ul{margin:0;padding-left:19px}
+.card li+li{margin-top:7px}
+.card strong{color:#fff2bb}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.spec{min-width:0;background:var(--panel);border:1px solid var(--line);padding:21px}
+.spec small{font:700 10px 'Space Grotesk';color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
+.spec strong{font:700 24px 'Space Grotesk';display:block;margin:7px 0 5px}
+.spec p{font-size:12px;color:var(--muted);margin:0}
+.figure-grid{display:grid;grid-template-columns:1fr;gap:18px}
+.concept-card{margin:0;background:var(--panel);border:1px solid var(--line);min-width:0;overflow:hidden}
+.concept-card img{display:block;width:100%;max-height:370px;object-fit:contain;background:#151515}
+.concept-card figcaption{padding:20px 22px 22px}
+.concept-card figcaption p{font-size:12px;color:var(--muted);margin:4px 0}
+.concept-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:7px}
+.concept-top strong{font:700 16px 'Space Grotesk'}
+.choice{font:700 9px 'DM Sans';color:#191919;background:var(--accent);border-radius:3px;padding:4px 6px;white-space:nowrap}
+.chart-box{background:var(--panel);border:1px solid var(--line);padding:25px}
+.chart-box h3{font:700 21px 'Space Grotesk';margin:0 0 20px}
+.bar-item+.bar-item{margin-top:22px}
+.bar-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:7px}
+.bar-head span{font:700 16px 'Space Grotesk';color:var(--ink)}
+.bar-track{height:14px;background:#37372f;border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;background:#837b55}
+.bar-fill.highlight{background:var(--accent)}
+.chart-hint{color:var(--muted);font-size:11px;margin-top:18px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);background:var(--panel);margin-top:20px}
+table{border-collapse:collapse;width:100%;min-width:540px;font-size:13px}
+th,td{text-align:left;padding:14px 17px;border-bottom:1px solid var(--line)}
+thead th{background:#27251d;color:var(--accent);font-size:10px;letter-spacing:.07em;text-transform:uppercase}
+tbody th{font-family:'Space Grotesk'}
+tr:last-child th,tr:last-child td{border-bottom:0}
+tbody tr.chosen{background:rgba(255,212,0,.07)}
+.chosen td:last-child b{color:var(--accent)}
+.table-note{font-size:11px;color:var(--muted);line-height:1.65;margin-top:10px}
+.workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.step{background:var(--panel);border:1px solid var(--line);padding:19px;min-height:150px}
+.step b{font:700 11px 'Space Grotesk';color:var(--accent);letter-spacing:.08em}
+.step h3{font:600 17px 'Space Grotesk';line-height:1.25;margin:9px 0}
+.step p{font-size:12px;color:var(--muted);margin:0}
+.warning{border-left:3px solid var(--accent);background:#28271f;padding:20px 23px;margin-top:20px;color:#d9d5c8;font-size:13px}
+.warning b{color:var(--accent)}
+.factrows{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.fact{background:var(--panel);border:1px solid var(--line);padding:22px}
+.fact small{color:var(--accent);display:block;font:700 10px 'Space Grotesk';letter-spacing:.08em;margin-bottom:7px;text-transform:uppercase}
+.fact strong{font:700 24px 'Space Grotesk';display:block}
+.fact p{color:var(--muted);font-size:12px;margin:6px 0 0}
+.footer{border-top:1px solid var(--line);padding:30px 0 48px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:12px}
+.footer a{text-decoration:none;color:var(--accent);font-weight:700}
+@media(max-width:950px){.hero{grid-template-columns:1fr;gap:22px}.hero-fig{max-width:740px}.workflow{grid-template-columns:repeat(2,1fr)}.specs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.wrap{width:calc(100% - 28px)}.hero{padding-top:42px}.hero h1{font-size:43px}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.sectionhead{display:block}.sectionhead p{margin-top:12px}.cards,.factrows,.workflow,.specs{grid-template-columns:1fr}.section{padding:41px 0}.footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="topbar" aria-label="Portfolio navigation"><a class="brand" href="../index.html">MOHAMED MORSY / PORTFOLIO</a><a class="back" href="../index.html#projects">← Completed projects</a></nav>
+<header class="hero">
+  <div>
+    <div class="eyebrow">PROJECT 04 · COMPUTATIONAL FLUID DYNAMICS</div>
+    <h1>Race Car Rear Wing<br>CFD Optimization</h1>
+    <p class="lead">Three multi-element rear-wing concepts were developed and evaluated in ANSYS Fluent to balance aerodynamic downforce against drag at 350 km/h. The study included airfoil benchmarking, grid and domain studies, and comparative force analysis.</p>
+    <div class="pills"><span>ANSYS Fluent 2026 R1</span><span>2D · k–ω SST</span><span>NACA Airfoils</span><span>Concepts 1A / 1B / 1C</span></div>
+  </div>
+  <figure class="hero-fig"><img src="../assets/rear-wing-cfd/rear-wing-cover.svg" alt="Source-based schematic of selected three-element rear wing, with 2412 and 4412 profiles"><figcaption>Configuration 1C · Source-based schematic of the documented geometry; not a CFD contour.</figcaption></figure>
+</header>
+<div class="stats">
+  <div class="stat"><span>Selected concept</span><strong>1C</strong><small>3-element rear wing</small></div>
+  <div class="stat"><span>Downforce coefficient</span><strong>3.508</strong><small>Selected configuration</small></div>
+  <div class="stat"><span>Drag coefficient</span><strong>0.0798</strong><small>Selected configuration</small></div>
+  <div class="stat"><span>Downforce / drag</span><strong>43.97</strong><small>Highest tested ratio</small></div>
+</div>
+<section class="section" id="overview"><div class="sectionhead"><div><div class="num">01 / DESIGN CHALLENGE</div><h2>Generating downforce efficiently</h2></div><p>Rear aerodynamic loading improves vehicle stabilization but adds resistance.</p></div>
+ <p class="prose">The design brief called for a two-dimensional arrangement of up to three NACA airfoils above a solid vehicle surface. The goal was to obtain substantial negative lift while keeping the total drag coefficient below its prescribed limit. Each configuration used three inverted airfoils, with changes to profile selection, placement and angle of attack.</p>
+ <div class="specs">
+ <div class="spec"><small>Operating speed</small><strong>350 km/h</strong><p>97.222 m/s inlet velocity</p></div>
+ <div class="spec"><small>Chord length</small><strong>100 mm</strong><p>Each individual airfoil</p></div>
+ <div class="spec"><small>Min. wall clearance</small><strong>100 mm</strong><p>Above a solid lower boundary</p></div>
+ <div class="spec"><small>Max. horizontal gap</small><strong>100 mm</strong><p>Between successive airfoils, trailing to leading edge</p></div>
+ <div class="spec"><small>Max. vertical gap</small><strong>100 mm</strong><p>Between successive leading edges</p></div>
+ <div class="spec"><small>Coefficient limits</small><strong>D ≥ 2.6</strong><p>Total downforce coefficient ≥ 2.6; total drag coefficient ≤ 0.25</p></div>
+ </div>
+</section>
+<section class="section" id="concepts"><div class="sectionhead"><div><div class="num">02 / DESIGN ITERATIONS</div><h2>Three rear-wing configurations</h2></div><p>Profiles are shown at their documented positions and incidences. All three foils in each configuration are inverted.</p></div>
+ <div class="figure-grid"><figure class="concept-card"><img src="../assets/rear-wing-cfd/configuration-1a.svg" alt="Documented positions and angles of 1A three-element rear wing" loading="lazy"><figcaption><div class="concept-top"><strong>CONFIGURATION 1A</strong></div><p>NACA 4412 / 4412 / 4412 · AoA −8° / −12° / −16°</p><p>Nominal horizontal gaps ≈21 / 22 mm; vertical LE spacing 60 mm.</p></figcaption></figure>
+<figure class="concept-card"><img src="../assets/rear-wing-cfd/configuration-1b.svg" alt="Documented positions and angles of 1B three-element rear wing" loading="lazy"><figcaption><div class="concept-top"><strong>CONFIGURATION 1B</strong></div><p>NACA 4412 / 4412 / 4412 · AoA −4° / −8° / −12°</p><p>Nominal horizontal gaps ≈21 / 22 mm; vertical LE spacing 60 mm.</p></figcaption></figure>
+<figure class="concept-card"><img src="../assets/rear-wing-cfd/configuration-1c.svg" alt="Documented positions and angles of 1C three-element rear wing" loading="lazy"><figcaption><div class="concept-top"><strong>CONFIGURATION 1C</strong><span class='choice'>SELECTED DESIGN</span></div><p>NACA 2412 / 4412 / 4412 · AoA −4° / −6° / −9°</p><p>Nominal horizontal gaps 80 / 80 mm; vertical LE spacing 48 / 48 mm.</p></figcaption></figure></div>
+</section>
+<section class="section" id="comparison"><div class="sectionhead"><div><div class="num">03 / AERODYNAMIC PERFORMANCE</div><h2>Comparing downforce and drag</h2></div><p>Recorded Fluent force coefficients were used for the design comparison.</p></div>
+ <div class="cards">
+  <div class="chart-box"><h3>Downforce-to-drag ratio</h3><div class="bar-item"><div class="bar-head"><strong>CONFIG 1A</strong><span>28.40</span></div><div class="bar-track"><div class="bar-fill " style="width:64.6%"></div></div></div>
+<div class="bar-item"><div class="bar-head"><strong>CONFIG 1B</strong><span>42.59</span></div><div class="bar-track"><div class="bar-fill " style="width:96.8%"></div></div></div>
+<div class="bar-item"><div class="bar-head"><strong>CONFIG 1C</strong><span>43.97</span></div><div class="bar-track"><div class="bar-fill highlight" style="width:100.0%"></div></div></div><p class="chart-hint">Higher ratio indicates better aerodynamic efficiency. 1A uses the original run; its refined run produced a ratio of 29.16.</p></div>
+  <div class="card"><h3>Why configuration 1C?</h3><p>Concept 1A produced the highest downforce coefficient (6.054), but also the highest drag (0.2132). Concept 1C reduced downforce to 3.508 while lowering drag to 0.0798, giving the highest ratio (43.97) among the three configurations.</p><p style="margin-top:14px">The selection therefore prioritizes <strong>overall aerodynamic efficiency</strong> rather than absolute downforce alone. All three concepts meet the numerical force-coefficient limits.</p></div>
+ </div>
+ <div class="tablewrap"><table><thead><tr><th>Configuration</th><th>Downforce coefficient</th><th>Drag coefficient</th><th>Downforce / drag</th></tr></thead><tbody><tr class=""><th scope="row">1A</th><td>6.054</td><td>0.2132</td><td><b>28.40</b></td></tr>
+<tr class=""><th scope="row">1B</th><td>4.866</td><td>0.1143</td><td><b>42.59</b></td></tr>
+<tr class="chosen"><th scope="row">1C <span class='choice'>SELECTED</span></th><td>3.508</td><td>0.0798</td><td><b>43.97</b></td></tr></tbody></table></div>
+ <p class="table-note">Data from the supplied final Fluent force-coefficient histories. The 1A original run is used for the main comparison; 1A refined produced downforce 6.105 and drag 0.2094. These are 2D numerical coefficients, not measured full-vehicle forces.</p>
+</section>
+<section class="section" id="workflow"><div class="sectionhead"><div><div class="num">04 / NUMERICAL WORKFLOW</div><h2>Simulation and verification process</h2></div><p>The study progressed from an isolated airfoil to comparative multi-element wing simulations.</p></div>
+ <div class="workflow">
+  <div class="step"><b>STEP 01</b><h3>NACA baseline</h3><p>Isolated NACA 0012 test and aerodynamic coefficient monitoring.</p></div>
+  <div class="step"><b>STEP 02</b><h3>Grid and domain studies</h3><p>Coarse, medium and fine meshes; external boundary sensitivity.</p></div>
+  <div class="step"><b>STEP 03</b><h3>Experimental comparison</h3><p>NACA 0012 at 10° and Re ≈ 6 × 10⁶ compared with published reference coefficients.</p></div>
+  <div class="step"><b>STEP 04</b><h3>Rear-wing concepts</h3><p>Three-element inverted wing arrangements and force / flow-field comparisons.</p></div>
+ </div>
+ <div class="cards" style="margin-top:18px">
+  <div class="card"><h3>Fluent setup</h3><ul>
+   <li>2D steady, pressure-based Reynolds-averaged Navier–Stokes (RANS)</li>
+   <li>k–ω SST turbulence model and SIMPLE pressure–velocity coupling</li>
+   <li>Air: density 1.225 kg/m³; viscosity 1.7894 × 10⁻⁵ Pa·s</li>
+   <li>Velocity inlet 97.222 m/s; pressure outlet 0 Pa gauge</li>
+   <li>Top symmetry; bottom vehicle surface and wings as stationary no-slip walls</li>
+  </ul></div>
+  <div class="card"><h3>Mesh and numerical method</h3><ul>
+   <li>Quad-dominant meshes with refinement around all three airfoils</li>
+   <li>Near-wall inflation: 20 layers, first-layer height 4.2 × 10⁻⁶ m</li>
+   <li>Initially first-order discretization, then second-order methods</li>
+   <li>Separate force-monitor histories for all three wings and totals</li>
+   <li>Configuration 1C: 55,735 computational cells</li>
+  </ul></div>
+ </div>
+</section>
+<section class="section" id="validation"><div class="sectionhead"><div><div class="num">05 / VALIDATION &amp; MESH STUDY</div><h2>Checking the numerical model</h2></div><p>Benchmark comparisons were performed on an isolated airfoil, separate from the rear wing.</p></div>
+ <div class="factrows">
+  <div class="fact"><small>10° NACA 0012 / lift coefficient</small><strong>0.964</strong><p>Interpolated experimental reference: 1.0586 · 8.93% underprediction</p></div>
+  <div class="fact"><small>10° NACA 0012 / drag coefficient</small><strong>0.01829</strong><p>Interpolated experimental reference: 0.01191 · 53.56% overprediction</p></div>
+  <div class="fact"><small>Isolated-airfoil grid study</small><strong>28k / 56k / 112k</strong><p>Three mesh resolutions compared at zero incidence</p></div>
+  <div class="fact"><small>Domain sensitivity</small><strong>8.28%</strong><p>Drag changed when the C-grid external boundary was enlarged</p></div>
+ </div>
+ <div class="warning"><b>Interpretation:</b> The airfoil comparison provided preliminary validation evidence, not proof of complete quantitative accuracy. Grid and domain independence were not established; the validation drag discrepancy was substantial.</div>
+</section>
+<section class="section" id="outcome"><div class="sectionhead"><div><div class="num">06 / ENGINEERING OUTCOME</div><h2>Design selection and limitations</h2></div><p>Configuration 1C provides the strongest recorded trade-off within the selected numerical model.</p></div>
+ <div class="cards">
+  <div class="card"><h3>Final configuration 1C</h3><p>The selected arrangement combines an inverted NACA 2412 leading element with two inverted NACA 4412 elements. Each chord is 100 mm. The consecutive horizontal gaps are 80 mm and the leading-edge vertical offsets are 48 mm, satisfying the specified arrangement restrictions.</p></div>
+  <div class="card"><h3>Further engineering evaluation</h3><p>The simulations were two-dimensional and assumed constant-density, steady flow. The source records identify low minimum mesh orthogonality and sensitivity to external boundary placement. Local flow acceleration also raises questions about incompressibility at higher local speeds. Additional mesh, compressibility and full-vehicle checks would be needed before applying these coefficients to a physical race car.</p></div>
+ </div>
+</section>
+<footer class="footer"><span>Mohamed Morsy · Mechanical Engineering Portfolio · ANSYS Fluent Project 4</span><a href="../index.html#projects">← All completed projects</a></footer>
+</main>
+</body></html>
