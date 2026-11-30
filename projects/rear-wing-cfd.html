@@ -95,6 +95,26 @@ tbody tr.chosen{background:rgba(255,212,0,.07)}
 @media(max-width:950px){.hero{grid-template-columns:1fr;gap:22px}.hero-fig{max-width:740px}.workflow{grid-template-columns:repeat(2,1fr)}.specs{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.wrap{width:calc(100% - 28px)}.hero{padding-top:42px}.hero h1{font-size:43px}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.sectionhead{display:block}.sectionhead p{margin-top:12px}.cards,.factrows,.workflow,.specs{grid-template-columns:1fr}.section{padding:41px 0}.footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Original Fluent simulation figure galleries */
+.sim-group{margin:26px 0 48px}
+.sim-group-head{margin-bottom:17px}
+.sim-group-head h3{font:700 clamp(20px,2.1vw,25px)/1.2 'Space Grotesk',sans-serif;letter-spacing:-.035em;margin:0 0 7px;color:var(--ink)}
+.sim-group-head p{color:var(--muted);font-size:12px;max-width:720px;margin:0}
+.sim-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sim-gallery.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sim-gallery.one{grid-template-columns:minmax(0,1fr)}
+.sim-figure{margin:0;min-width:0;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.sim-figure a{height:220px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:9px;background:#f6f6f3;text-decoration:none}
+.sim-figure a:hover{background:#fff}
+.sim-figure img{display:block;width:100%;height:100%;object-fit:contain}
+.sim-figure figcaption{padding:15px 18px 18px}
+.sim-figure figcaption strong{display:block;font:700 14px/1.35 'Space Grotesk',sans-serif}
+.sim-figure figcaption span{display:block;font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+.sim-gallery.one .sim-figure{max-width:780px}
+.sim-gallery.one .sim-figure a{height:380px}
+@media(max-width:850px){.sim-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.sim-gallery,.sim-gallery.two{grid-template-columns:1fr}.sim-figure a{height:225px}.sim-gallery.one .sim-figure a{height:260px}}
 </style>
 </head>
 <body>
@@ -131,6 +151,12 @@ tbody tr.chosen{background:rgba(255,212,0,.07)}
 <figure class="concept-card"><img src="../assets/rear-wing-cfd/configuration-1b.svg" alt="Documented positions and angles of 1B three-element rear wing" loading="lazy"><figcaption><div class="concept-top"><strong>CONFIGURATION 1B</strong></div><p>NACA 4412 / 4412 / 4412 · AoA −4° / −8° / −12°</p><p>Nominal horizontal gaps ≈21 / 22 mm; vertical LE spacing 60 mm.</p></figcaption></figure>
 <figure class="concept-card"><img src="../assets/rear-wing-cfd/configuration-1c.svg" alt="Documented positions and angles of 1C three-element rear wing" loading="lazy"><figcaption><div class="concept-top"><strong>CONFIGURATION 1C</strong><span class='choice'>SELECTED DESIGN</span></div><p>NACA 2412 / 4412 / 4412 · AoA −4° / −6° / −9°</p><p>Nominal horizontal gaps 80 / 80 mm; vertical LE spacing 48 / 48 mm.</p></figcaption></figure></div>
 </section>
+
+<div class="sim-group" aria-labelledby="flow-contrast-heading"><div class="sim-group-head"><h3 id="flow-contrast-heading">Velocity contours — configurations 1A, 1B and 1C</h3><p>Original ANSYS Fluent velocity-field images for the three simulated wing arrangements.</p></div><div class="sim-gallery">
+<figure class="sim-figure"><a href="../assets/rear-wing-cfd/1a-velocity.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Configuration 1A — velocity image"><img src="../assets/rear-wing-cfd/1a-velocity.png" alt="Configuration 1A — velocity" loading="lazy"></a><figcaption><strong>Configuration 1A — velocity</strong><span>Flow around the first three-element arrangement.</span></figcaption></figure>
+<figure class="sim-figure"><a href="../assets/rear-wing-cfd/1b-velocity.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Configuration 1B — velocity image"><img src="../assets/rear-wing-cfd/1b-velocity.png" alt="Configuration 1B — velocity" loading="lazy"></a><figcaption><strong>Configuration 1B — velocity</strong><span>Flow around the second three-element arrangement.</span></figcaption></figure>
+<figure class="sim-figure"><a href="../assets/rear-wing-cfd/1c-velocity.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Configuration 1C — velocity image"><img src="../assets/rear-wing-cfd/1c-velocity.png" alt="Configuration 1C — velocity" loading="lazy"></a><figcaption><strong>Configuration 1C — velocity</strong><span>Velocity field for the selected design.</span></figcaption></figure>
+</div></div>
 <section class="section" id="comparison"><div class="sectionhead"><div><div class="num">03 / AERODYNAMIC PERFORMANCE</div><h2>Comparing downforce and drag</h2></div><p>Recorded Fluent force coefficients were used for the design comparison.</p></div>
  <div class="cards">
   <div class="chart-box"><h3>Downforce-to-drag ratio</h3><div class="bar-item"><div class="bar-head"><strong>CONFIG 1A</strong><span>28.40</span></div><div class="bar-track"><div class="bar-fill " style="width:64.6%"></div></div></div>
@@ -167,6 +193,11 @@ tbody tr.chosen{background:rgba(255,212,0,.07)}
   </ul></div>
  </div>
 </section>
+
+<div class="sim-group" aria-labelledby="mesh-flow-heading"><div class="sim-group-head"><h3 id="mesh-flow-heading">Mesh and streamline visualizations</h3><p>Original simulation figures from the selected 1C configuration.</p></div><div class="sim-gallery two">
+<figure class="sim-figure"><a href="../assets/rear-wing-cfd/1c-mesh.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Configuration 1C — mesh image"><img src="../assets/rear-wing-cfd/1c-mesh.png" alt="Configuration 1C — mesh" loading="lazy"></a><figcaption><strong>Configuration 1C — mesh</strong><span>Refinement surrounding the three airfoils.</span></figcaption></figure>
+<figure class="sim-figure"><a href="../assets/rear-wing-cfd/1c-streamlines.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Configuration 1C — streamlines image"><img src="../assets/rear-wing-cfd/1c-streamlines.png" alt="Configuration 1C — streamlines" loading="lazy"></a><figcaption><strong>Configuration 1C — streamlines</strong><span>Flow-path visualization around the wing assembly.</span></figcaption></figure>
+</div></div>
 <section class="section" id="validation"><div class="sectionhead"><div><div class="num">05 / VALIDATION &amp; MESH STUDY</div><h2>Checking the numerical model</h2></div><p>Benchmark comparisons were performed on an isolated airfoil, separate from the rear wing.</p></div>
  <div class="factrows">
   <div class="fact"><small>10° NACA 0012 / lift coefficient</small><strong>0.964</strong><p>Interpolated experimental reference: 1.0586 · 8.93% underprediction</p></div>
@@ -176,12 +207,22 @@ tbody tr.chosen{background:rgba(255,212,0,.07)}
  </div>
  <div class="warning"><b>Interpretation:</b> The airfoil comparison provided preliminary validation evidence, not proof of complete quantitative accuracy. Grid and domain independence were not established; the validation drag discrepancy was substantial.</div>
 </section>
+
+<div class="sim-group" aria-labelledby="validation-figures-heading"><div class="sim-group-head"><h3 id="validation-figures-heading">Baseline and validation figures</h3><p>These images document the isolated-airfoil numerical checks, separate from the three-element rear-wing results.</p></div><div class="sim-gallery">
+<figure class="sim-figure"><a href="../assets/rear-wing-cfd/baseline-velocity.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size NACA baseline — velocity image"><img src="../assets/rear-wing-cfd/baseline-velocity.png" alt="NACA baseline — velocity" loading="lazy"></a><figcaption><strong>NACA baseline — velocity</strong><span>Velocity-field image from the isolated-airfoil study.</span></figcaption></figure>
+<figure class="sim-figure"><a href="../assets/rear-wing-cfd/validation-lift.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size NACA 0012 — lift comparison image"><img src="../assets/rear-wing-cfd/validation-lift.png" alt="NACA 0012 — lift comparison" loading="lazy"></a><figcaption><strong>NACA 0012 — lift comparison</strong><span>Recorded lift-coefficient validation plot.</span></figcaption></figure>
+<figure class="sim-figure"><a href="../assets/rear-wing-cfd/validation-drag.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size NACA 0012 — drag comparison image"><img src="../assets/rear-wing-cfd/validation-drag.png" alt="NACA 0012 — drag comparison" loading="lazy"></a><figcaption><strong>NACA 0012 — drag comparison</strong><span>Recorded drag-coefficient validation plot.</span></figcaption></figure>
+</div></div>
 <section class="section" id="outcome"><div class="sectionhead"><div><div class="num">06 / ENGINEERING OUTCOME</div><h2>Design selection and limitations</h2></div><p>Configuration 1C provides the strongest recorded trade-off within the selected numerical model.</p></div>
  <div class="cards">
   <div class="card"><h3>Final configuration 1C</h3><p>The selected arrangement combines an inverted NACA 2412 leading element with two inverted NACA 4412 elements. Each chord is 100 mm. The consecutive horizontal gaps are 80 mm and the leading-edge vertical offsets are 48 mm, satisfying the specified arrangement restrictions.</p></div>
   <div class="card"><h3>Further engineering evaluation</h3><p>The simulations were two-dimensional and assumed constant-density, steady flow. The source records identify low minimum mesh orthogonality and sensitivity to external boundary placement. Local flow acceleration also raises questions about incompressibility at higher local speeds. Additional mesh, compressibility and full-vehicle checks would be needed before applying these coefficients to a physical race car.</p></div>
  </div>
 </section>
+
+<div class="sim-group" aria-labelledby="pressure-figure-heading"><div class="sim-group-head"><h3 id="pressure-figure-heading">Selected configuration — pressure field</h3><p>Original pressure-contour image for configuration 1C.</p></div><div class="sim-gallery one">
+<figure class="sim-figure"><a href="../assets/rear-wing-cfd/1c-pressure.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Configuration 1C — pressure image"><img src="../assets/rear-wing-cfd/1c-pressure.png" alt="Configuration 1C — pressure" loading="lazy"></a><figcaption><strong>Configuration 1C — pressure</strong><span>Static-pressure distribution in the final three-element wing simulation.</span></figcaption></figure>
+</div></div>
 <footer class="footer"><span>Mohamed Morsy · Mechanical Engineering Portfolio · ANSYS Fluent Project 4</span><a href="../index.html#projects">← All completed projects</a></footer>
 </main>
 </body></html>
