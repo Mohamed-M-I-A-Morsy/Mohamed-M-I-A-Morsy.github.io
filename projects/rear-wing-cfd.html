@@ -115,6 +115,18 @@ tbody tr.chosen{background:rgba(255,212,0,.07)}
 .sim-gallery.one .sim-figure a{height:380px}
 @media(max-width:850px){.sim-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.sim-gallery,.sim-gallery.two{grid-template-columns:1fr}.sim-figure a{height:225px}.sim-gallery.one .sim-figure a{height:260px}}
+
+/* Seamless full-width technical figures: remove webpage padding/white framing without cropping legends. */
+.hero-fig{padding:0;overflow:hidden;background:#111;border:1px solid var(--line)}
+.hero-fig img{display:block;width:100%;height:auto;object-fit:contain;background:#111}
+.hero-fig figcaption{background:var(--panel);margin:0;padding:13px 16px}
+.sim-figure{background:var(--panel)}
+.sim-figure a{display:block;height:auto;min-height:0;padding:0;background:#171717;overflow:hidden;line-height:0}
+.sim-figure a:hover{background:#171717}
+.sim-figure img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+.sim-figure figcaption{padding:14px 16px 17px}
+.sim-gallery.one .sim-figure a{height:auto}
+@media(max-width:600px){.sim-figure a,.sim-gallery.one .sim-figure a{height:auto}}
 </style>
 </head>
 <body>
