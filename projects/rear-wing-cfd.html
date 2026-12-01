@@ -127,6 +127,13 @@ tbody tr.chosen{background:rgba(255,212,0,.07)}
 .sim-figure figcaption{padding:14px 16px 17px}
 .sim-gallery.one .sim-figure a{height:auto}
 @media(max-width:600px){.sim-figure a,.sim-gallery.one .sim-figure a{height:auto}}
+
+/* Fluent flow video replaces the hero schematic automatically once its file is available. */
+.hero-flow-media{position:relative;aspect-ratio:16/9;background:#111;overflow:hidden}
+.hero-flow-media img{display:block;width:100%;height:100%;object-fit:contain;background:#111}
+.hero-flow-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111;opacity:0;pointer-events:none;transition:opacity .2s}
+.hero-flow-media video[data-ready="true"]{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.hero-flow-media video{transition:none}}
 </style>
 </head>
 <body>
@@ -139,7 +146,15 @@ tbody tr.chosen{background:rgba(255,212,0,.07)}
     <p class="lead">Three multi-element rear-wing concepts were developed and evaluated in ANSYS Fluent to balance aerodynamic downforce against drag at 350 km/h. The study included airfoil benchmarking, grid and domain studies, and comparative force analysis.</p>
     <div class="pills"><span>ANSYS Fluent 2026 R1</span><span>2D · k–ω SST</span><span>NACA Airfoils</span><span>Concepts 1A / 1B / 1C</span></div>
   </div>
-  <figure class="hero-fig"><img src="../assets/rear-wing-cfd/rear-wing-cover.svg" alt="Source-based schematic of selected three-element rear wing, with 2412 and 4412 profiles"><figcaption>Configuration 1C · Source-based schematic of the documented geometry; not a CFD contour.</figcaption></figure>
+  <figure class="hero-fig">
+  <div class="hero-flow-media">
+    <img src="../assets/rear-wing-cfd/rear-wing-cover.svg" alt="Configuration 1C three-element rear wing geometry schematic" id="hero-flow-still">
+    <video id="hero-flow-video" controls autoplay muted loop playsinline preload="auto" aria-label="ANSYS Fluent configuration 1C animated streamlines" oncanplay="this.dataset.ready='true';document.getElementById('hero-flow-caption').textContent='Configuration 1C · Actual ANSYS Fluent streamline animation (looped).';">
+      <source src="../assets/rear-wing-cfd/configc-streamlines-web.mp4" type="video/mp4">
+    </video>
+  </div>
+  <figcaption id="hero-flow-caption">Configuration 1C · Geometry schematic. The Fluent flow animation will display here once the MP4 is uploaded.</figcaption>
+</figure>
 </header>
 <div class="stats">
   <div class="stat"><span>Selected concept</span><strong>1C</strong><small>3-element rear wing</small></div>
