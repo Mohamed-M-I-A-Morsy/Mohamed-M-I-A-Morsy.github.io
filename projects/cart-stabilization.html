@@ -8,8 +8,9 @@
   <meta name="description" content="Pamela LeJean adaptive athletics cart stabilization system: SolidWorks CAD design, engineering drawings and project overview.">
   <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="../assets/studio/display.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="../portfolio.css">
+  <link rel="stylesheet" href="../portfolio.css?v=3">
   <script defer src="../portfolio.js"></script>
+  <script defer src="../cart-model.js?v=1"></script>
 </head>
 <body id="home" class="study">
   <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +31,7 @@
       <p class="intro-text">The adaptive athletics cart needed to stay steady where anchoring straps couldn’t be used. Mohamed designed removable stabilizing pads in SolidWorks and integrated them into the team’s virtual cart assembly.</p>
     </div>
     <figure class="lead-media">
-        <a href="../assets/cart-stabilization/pamela-lejean-athlete.jpg" class="enlarge"><img alt="Pamela LeJean competing in seated athletics" src="../assets/cart-stabilization/pamela-lejean-athlete.jpg"><svg class="icon icon-zoom" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"/></svg></a>
+        <a href="../assets/cart-stabilization/pamela-lejean-athlete.jpg" class="enlarge"><img width="1200" height="675" alt="Pamela LeJean competing in seated athletics" src="../assets/cart-stabilization/pamela-lejean-athlete.jpg"><svg class="icon icon-zoom" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"/></svg></a>
         <figcaption>Pamela LeJean competing in seated athletics.</figcaption>
       </figure>
   </div>
@@ -40,38 +41,61 @@
     <div><dt>Attachment</dt><dd>Removable pads</dd></div>
     <div><dt>Status</dt><dd>CAD model only</dd></div>
   </dl>
-  <nav class="jump" aria-label="On this page"><a href="#overview">Assembly</a><a href="#part-2">CAD views</a><a href="#part-3">Drawings</a><a href="#part-4">Storage</a><a href="#part-5">Features</a><a href="#part-6">Next steps</a></nav>
+  <nav class="jump" aria-label="On this page"><a href="#overview">3D model</a><a href="#part-2">CAD views</a><a href="#part-3">Drawings</a><a href="#part-4">Storage</a><a href="#part-5">Features</a><a href="#part-6">Next steps</a></nav>
 <section class="section" id="overview"><div class="sectionhead"><div>
 <span class="number">01 / ASSEMBLY</span><h2>Cart and support pads</h2>
 </div></div>
+        <div class="cart-study">
+        <figure id="cart-model" hidden>
+          <div class="cart-stage">
+            <div class="cart-views" role="group" aria-label="Camera angle">
+              <button type="button" data-view="iso" aria-pressed="true">Isometric</button>
+              <button type="button" data-view="side" aria-pressed="false">Side</button>
+              <button type="button" data-view="top" aria-pressed="false">Top</button>
+            </div>
+            <canvas tabindex="0" role="img" aria-label="Rotatable 3D cart with removable front and rear stabilizers" aria-describedby="cart-help"></canvas>
+            <div class="cart-tools">
+              <button type="button" class="pads">Remove pads</button>
+              <div role="group" aria-label="Model controls">
+                <button type="button" data-action="out" aria-label="Zoom out" title="Zoom out">−</button>
+                <button type="button" data-action="in" aria-label="Zoom in" title="Zoom in">+</button>
+                <button type="button" data-action="reset" aria-label="Reset model" title="Reset model"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4v6h6M4 10a8.2 8.2 0 1 1 .6 6"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <figcaption><strong id="cart-help">Drag or use the arrow keys to rotate</strong>Reconstructed from SolidWorks views and drawings. Dimensions are approximate.</figcaption>
+        </figure>
         <div class="feature">
-          <figure class="picture"><div class="image-wrap"><a href="../assets/cart-stabilization/cart-isometric-open.jpg" class="enlarge" aria-label="Enlarge Isometric CAD view with the stabilizing pad extended"><img src="../assets/cart-stabilization/cart-isometric-open.jpg" alt="Isometric CAD view with the stabilizing pad extended" loading="lazy"><svg class="icon icon-zoom" width="17" height="17" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"></path></svg></a></div>
-<figcaption><strong>Isometric — stabilizer deployed</strong><span>Removable support pad shown extended from the cart's base.</span></figcaption></figure>
-          <figure class="picture"><div class="image-wrap"><a href="../assets/cart-stabilization/cart-isometric.jpg" class="enlarge" aria-label="Enlarge Isometric SolidWorks view of the overall equipment cart"><img src="../assets/cart-stabilization/cart-isometric.jpg" alt="Isometric SolidWorks view of the overall equipment cart" loading="lazy"><svg class="icon icon-zoom" width="17" height="17" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"></path></svg></a></div>
-<figcaption><strong>Overall isometric view</strong><span>Cart frame, equipment storage, wheels and front stabilization pad.</span></figcaption></figure>
+          <figure class="picture"><div class="image-wrap"><a href="../assets/cart-stabilization/cart-isometric-open.jpg" class="enlarge" aria-label="Enlarge Isometric CAD view with the stabilizing pad extended"><img width="459" height="460" src="../assets/cart-stabilization/cart-isometric-open.jpg" alt="Isometric CAD view with the stabilizing pad extended" loading="lazy"><svg class="icon icon-zoom" width="17" height="17" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"></path></svg></a></div>
+<figcaption><strong>Front stabilizer</strong></figcaption></figure>
+          <figure class="picture"><div class="image-wrap"><a href="../assets/cart-stabilization/cart-isometric.jpg" class="enlarge" aria-label="Enlarge Isometric SolidWorks view of the overall equipment cart"><img width="432" height="438" src="../assets/cart-stabilization/cart-isometric.jpg" alt="Isometric SolidWorks view of the overall equipment cart" loading="lazy"><svg class="icon icon-zoom" width="17" height="17" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"></path></svg></a></div>
+<figcaption><strong>Opposite side</strong></figcaption></figure>
         </div>
+      </div>
       </section>
 <section class="section" id="part-2"><div class="sectionhead"><div>
 <span class="number">02 / CONFIGURATION</span><h2>CAD views</h2>
 </div></div>
-        <div class="gallery">
-          <figure class="picture"><div class="image-wrap"><a href="../assets/cart-stabilization/cart-isometric-closed.jpg" class="enlarge" aria-label="Enlarge Isometric CAD view of cart with stabilizer not deployed"><img src="../assets/cart-stabilization/cart-isometric-closed.jpg" alt="Isometric CAD view of cart with stabilizer not deployed" loading="lazy"><svg class="icon icon-zoom" width="17" height="17" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"></path></svg></a></div>
+        <div class="gallery projections">
+<figure class="picture"><div class="image-wrap"><a href="../assets/cart-stabilization/cart-isometric-closed.jpg" class="enlarge" aria-label="Enlarge Isometric CAD view of cart with stabilizer not deployed"><img width="441" height="460" src="../assets/cart-stabilization/cart-isometric-closed.jpg" alt="Isometric CAD view of cart with stabilizer not deployed" loading="lazy"><svg class="icon icon-zoom" width="17" height="17" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"></path></svg></a></div>
 <figcaption><strong>Alternate isometric view</strong><span>Overall configuration with the support pad not extended.</span></figcaption></figure>
-          <figure class="picture"><div class="image-wrap"><a href="../assets/cart-stabilization/cart-side-view.jpg" class="enlarge" aria-label="Enlarge Side orthographic CAD view"><img src="../assets/cart-stabilization/cart-side-view.jpg" alt="Side orthographic CAD view" loading="lazy"><svg class="icon icon-zoom" width="17" height="17" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"></path></svg></a></div>
-<figcaption><strong>Side view</strong><span>Frame profile, wheel position and stabilizer projection.</span></figcaption></figure>
-          <figure class="picture"><div class="image-wrap"><a href="../assets/cart-stabilization/cart-top-view.jpg" class="enlarge" aria-label="Enlarge Top orthographic CAD view"><img src="../assets/cart-stabilization/cart-top-view.jpg" alt="Top orthographic CAD view" loading="lazy"><svg class="icon icon-zoom" width="17" height="17" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"></path></svg></a></div>
-<figcaption><strong>Top view</strong><span>Placement of stabilizing pads relative to the cart's footprint.</span></figcaption></figure>
-          <figure class="picture"><div class="image-wrap"><a href="../assets/cart-stabilization/cart-isometric-drawing.jpg" class="enlarge" aria-label="Enlarge Monochrome line-style isometric cart drawing"><img src="../assets/cart-stabilization/cart-isometric-drawing.jpg" alt="Monochrome line-style isometric cart drawing" loading="lazy"><svg class="icon icon-zoom" width="17" height="17" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"></path></svg></a></div>
+<figure class="picture"><div class="image-wrap"><a href="../assets/cart-stabilization/cart-isometric-drawing.jpg" class="enlarge" aria-label="Enlarge Monochrome line-style isometric cart drawing"><img width="285" height="290" src="../assets/cart-stabilization/cart-isometric-drawing.jpg" alt="Monochrome line-style isometric cart drawing" loading="lazy"><svg class="icon icon-zoom" width="17" height="17" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"></path></svg></a></div>
 <figcaption><strong>Assembly line drawing</strong><span>Technical illustration of the complete cart configuration.</span></figcaption></figure>
-        </div>
-      </section>
+</div>
+<div class="gallery elevations">
+<figure class="picture"><div class="image-wrap"><a href="../assets/cart-stabilization/cart-side-view.jpg" class="enlarge" aria-label="Enlarge Side orthographic CAD view"><img width="517" height="316" src="../assets/cart-stabilization/cart-side-view.jpg" alt="Side orthographic CAD view" loading="lazy"><svg class="icon icon-zoom" width="17" height="17" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"></path></svg></a></div>
+<figcaption><strong>Side view</strong><span>Frame profile, wheel position and stabilizer projection.</span></figcaption></figure>
+<figure class="picture"><div class="image-wrap"><a href="../assets/cart-stabilization/cart-top-view.jpg" class="enlarge" aria-label="Enlarge Top orthographic CAD view"><img width="517" height="254" src="../assets/cart-stabilization/cart-top-view.jpg" alt="Top orthographic CAD view" loading="lazy"><svg class="icon icon-zoom" width="17" height="17" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"></path></svg></a></div>
+<figcaption><strong>Top view</strong><span>Placement of stabilizing pads relative to the cart's footprint.</span></figcaption></figure>
+</div>
+</section>
 <section class="section" id="part-3"><div class="sectionhead"><div>
 <span class="number">03 / TECHNICAL DRAWINGS</span><h2>Stabilization system</h2>
 </div></div>
         <div class="gallery technical">
-          <figure class="picture"><div class="image-wrap"><a href="../assets/cart-stabilization/stabilizer-drawing.jpg" class="enlarge" aria-label="Enlarge Dimensioned drawing of stabilizer plate and triangular ribs"><img src="../assets/cart-stabilization/stabilizer-drawing.jpg" alt="Dimensioned drawing of stabilizer plate and triangular ribs" loading="lazy"><svg class="icon icon-zoom" width="17" height="17" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"></path></svg></a></div>
+          <figure class="picture"><div class="image-wrap"><a href="../assets/cart-stabilization/stabilizer-drawing.jpg" class="enlarge" aria-label="Enlarge Dimensioned drawing of stabilizer plate and triangular ribs"><img width="705" height="377" src="../assets/cart-stabilization/stabilizer-drawing.jpg" alt="Dimensioned drawing of stabilizer plate and triangular ribs" loading="lazy"><svg class="icon icon-zoom" width="17" height="17" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"></path></svg></a></div>
 <figcaption><strong>Stabilizer design drawing</strong><span>Multiple views of the removable plate, rib support and mounting geometry.</span></figcaption></figure>
-          <figure class="picture detail"><div class="image-wrap"><a href="../assets/cart-stabilization/stabilizer-detail.jpg" class="enlarge" aria-label="Enlarge Detail B of the stabilizer mounting interface"><img src="../assets/cart-stabilization/stabilizer-detail.jpg" alt="Detail B of the stabilizer mounting interface" loading="lazy"><svg class="icon icon-zoom" width="17" height="17" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"></path></svg></a></div>
+          <figure class="picture detail"><div class="image-wrap"><a href="../assets/cart-stabilization/stabilizer-detail.jpg" class="enlarge" aria-label="Enlarge Detail B of the stabilizer mounting interface"><img width="231" height="226" src="../assets/cart-stabilization/stabilizer-detail.jpg" alt="Detail B of the stabilizer mounting interface" loading="lazy"><svg class="icon icon-zoom" width="17" height="17" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"></path></svg></a></div>
 <figcaption><strong>Attachment detail</strong><span>Enlarged view of the stabilizing pad's connection feature.</span></figcaption></figure>
         </div>
       </section>
@@ -79,9 +103,9 @@
 <span class="number">04 / CONTEXT</span><h2>Storage box design</h2>
 </div></div>
         <div class="gallery technical">
-          <figure class="picture"><div class="image-wrap"><a href="../assets/cart-stabilization/storage-box-cad.jpg" class="enlarge" aria-label="Enlarge CAD rendering of divided equipment storage box"><img src="../assets/cart-stabilization/storage-box-cad.jpg" alt="CAD rendering of divided equipment storage box" loading="lazy"><svg class="icon icon-zoom" width="17" height="17" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"></path></svg></a></div>
+          <figure class="picture"><div class="image-wrap"><a href="../assets/cart-stabilization/storage-box-cad.jpg" class="enlarge" aria-label="Enlarge CAD rendering of divided equipment storage box"><img width="480" height="548" src="../assets/cart-stabilization/storage-box-cad.jpg" alt="CAD rendering of divided equipment storage box" loading="lazy"><svg class="icon icon-zoom" width="17" height="17" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"></path></svg></a></div>
 <figcaption><strong>Storage box CAD view</strong><span>Divided compartment for shot puts and other carried items.</span></figcaption></figure>
-          <figure class="picture"><div class="image-wrap"><a href="../assets/cart-stabilization/storage-box-drawing.jpg" class="enlarge" aria-label="Enlarge Storage box multi-view engineering drawing"><img src="../assets/cart-stabilization/storage-box-drawing.jpg" alt="Storage box multi-view engineering drawing" loading="lazy"><svg class="icon icon-zoom" width="17" height="17" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"></path></svg></a></div>
+          <figure class="picture"><div class="image-wrap"><a href="../assets/cart-stabilization/storage-box-drawing.jpg" class="enlarge" aria-label="Enlarge Storage box multi-view engineering drawing"><img width="748" height="548" src="../assets/cart-stabilization/storage-box-drawing.jpg" alt="Storage box multi-view engineering drawing" loading="lazy"><svg class="icon icon-zoom" width="17" height="17" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"></path></svg></a></div>
 <figcaption><strong>Storage box design drawing</strong><span>Dimensioned component views from the broader cart project.</span></figcaption></figure>
         </div>
       </section>
@@ -120,7 +144,7 @@
 <footer class="wrap" id="contact">
   <div class="contact-row">
     <div><p class="label">Open to engineering opportunities</p>
-      <a class="email" href="mailto:m.morsy@dal.ca">m.morsy@dal.ca <svg class="icon icon-up-right" width="38" height="38" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <a class="email" href="mailto:m.morsy@dal.ca">m.morsy@dal.ca <svg class="icon icon-up-right" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
     </div>
     <div class="socials">
       <a href="tel:+19024834639">902-483-4639</a>
