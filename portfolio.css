@@ -35,7 +35,7 @@ strong,b{color:var(--ink)}
 .skip{position:fixed;left:12px;top:-100px;background:var(--accent);color:#111;padding:10px;z-index:150}
 .skip:focus{top:12px}
 .masthead{position:sticky;inset:0 0 auto;z-index:10;background:rgba(16,17,19,.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.105)}
-.masthead nav,.navlinks,.logo,.reach,.back,.actions,.link,.primary,.model figcaption,.model a,.assemble,.switch,.switch button,.section-title,.summary h3,.email,.socials,.socials a,.colophon,.colophon a{display:flex;align-items:center}
+.masthead nav,.navlinks,.logo,.reach,.back,.actions,.link,.primary,.model figcaption,.model a,.assemble,.switch,.switch button,.section-title,.summary h3,.contact-email,.socials,.socials a,.colophon,.colophon a{display:flex;align-items:center}
 .masthead nav{height:var(--bar);gap:32px;justify-content:space-between;font-weight:700;font-size:14px;position:relative}
 .logo{color:var(--accent);height:48px}
 .logo:hover{color:var(--ink)}
@@ -44,9 +44,9 @@ strong,b{color:var(--ink)}
 .reach,.back{gap:12px}
 .reach{border:1px solid #55565a;border-radius:5px;padding:9px 17px;transition:color .2s,border-color .2s}
 .reach:hover{border-color:var(--accent)}
-.reach .icon,.back .icon,.email .icon,.colophon .icon{color:var(--accent)}
+.reach .icon,.back .icon,.contact-email .icon,.colophon .icon{color:var(--accent)}
 .back{margin-right:auto}
-.navlinks a:hover,.link:hover,.model a:hover,.back:hover,.reach:hover,.socials a:hover,.email:hover,.colophon a:hover{color:var(--accent)}
+.navlinks a:hover,.link:hover,.model a:hover,.back:hover,.reach:hover,.socials a:hover,.contact-email:hover,.colophon a:hover{color:var(--accent)}
 .menu-button{display:none}
 .label,.num,.number{font:400 12px/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--accent)}
 /* Cold plate. All layers share the same orthographic camera. */
@@ -87,6 +87,23 @@ strong,b{color:var(--ink)}
 .assemble{padding:8px 15px;border:1px solid #484b52;border-radius:5px;background:#1b1c20;color:var(--ink);transition:border-color .2s}
 .assemble:hover{border-color:var(--accent)}
 .assemble svg,.model a svg{color:var(--accent)}
+/* Direct entry to the chair viewer from both project layouts. */
+.cart-entry{position:relative}
+.view-chair{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 16px;min-height:44px;border-radius:5px;background:var(--accent);color:#111215;font-size:14px;font-weight:700;line-height:1.3;transition:background .18s}
+.view-chair:hover{background:#ffdd79}
+.view-chair:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.cart-entry .view-chair{position:absolute;top:0;right:12px;margin-top:calc(100% / 2.05 - 56px);background:#111317f2;color:var(--ink);border:1px solid #ffffff3d;box-shadow:0 2px 6px #0003}
+.cart-entry .view-chair svg{color:var(--accent)}
+.cart-entry .view-chair:hover,.cart-entry .view-chair:focus-visible{background:var(--accent);color:#111215}
+.cart-entry .view-chair:hover svg,.cart-entry .view-chair:focus-visible svg{color:currentColor}
+.list .cart-entry .view-chair{position:static;margin:-5px 0 22px calc(23% + 36px)}
+.project-lead .view-chair{margin-top:21px}
+#cart-model{scroll-margin-top:12px}
+@media(max-width:780px){
+ .cart-entry .view-chair{right:10px;font-size:13px;padding:8px 12px}
+ .list .cart-entry .view-chair{margin-left:0}
+ .project-lead .view-chair{margin-top:16px}
+}
 /* Work index */
 .block{padding:58px 0 76px;border-top:1px solid var(--border)}
 .section-title{justify-content:space-between;gap:16px;margin-bottom:34px}
@@ -130,9 +147,11 @@ strong,b{color:var(--ink)}
 .degrees p+p{border-top:1px solid var(--border)}
 .degrees p span{text-align:right}
 .degrees .label:not(:first-child){margin-top:26px}
+/* The same compact contact block on the home page and every case study. */
+.contact-row .contact-email .icon{width:18px;height:18px}
 .contact-row,.colophon{display:flex;justify-content:space-between;border-top:1px solid var(--border)}
 .contact-row{gap:24px;align-items:end;padding:34px 0 30px}
-.email{gap:8px;margin-top:4px;font:700 21px/1.55 var(--display);letter-spacing:-.025em;width:fit-content}
+.contact-row .contact-email{gap:8px;margin-top:4px;font:700 21px/1.55 var(--display);letter-spacing:-.025em;width:fit-content}
 .socials{gap:28px;flex-wrap:wrap;font-size:15px;font-weight:700;padding-bottom:3px}
 .socials a,.colophon a{gap:6px}
 .colophon{padding:24px 0 34px;font-size:14px;color:var(--text)}
@@ -190,7 +209,7 @@ strong,b{color:var(--ink)}
   .degrees p{font-size:15px}
   .contact-row .label{font-size:10.5px}
   .contact-row{flex-direction:column;align-items:start;padding:27px 0 21px;gap:12px}
-  .email{font-size:18px}
+  .contact-row .contact-email{font-size:18px}
   .socials{gap:6px 18px;font-size:14px;padding:0}
   .socials a{min-height:32px}
   .colophon{font-size:12px}
@@ -236,10 +255,10 @@ strong,b{color:var(--ink)}
 .sim-group:has(.sim-gallery.one){display:grid;grid-template-columns:1fr 2.3fr;gap:32px;align-items:center}
 .sim-group:has(.sim-gallery.one) .sim-group-head{margin:0}
 .cart-study{display:grid;grid-template-columns:minmax(0,1fr) 24%;gap:26px}
-.cart-study:has(#cart-model[hidden]){display:block}
-.cart-study:has(#cart-model:not([hidden])) .feature{grid-template-columns:1fr;gap:18px}
+.cart-study:has(#cart-viewer[hidden]){display:block}
+.cart-study:has(#cart-viewer:not([hidden])) .feature{grid-template-columns:1fr;gap:18px}
 .cart-study .picture figcaption{padding-top:8px}
-#cart-model{display:flex;flex-direction:column;min-width:0}
+#cart-viewer{display:flex;flex-direction:column;min-width:0}
 .cart-stage{background:radial-gradient(ellipse at 50% 40%,#343b45,#1c2027 72%,#191b20);border-radius:9px;display:flex;flex-direction:column;min-height:480px;flex:1;padding:14px;box-shadow:inset 0 0 0 1px #ffffff0f}
 .cart-stage canvas{display:block;width:100%;height:0;flex:1;min-height:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .cart-stage canvas:active{cursor:grabbing}
@@ -274,7 +293,7 @@ strong,b{color:var(--ink)}
  .cart-stage{min-height:clamp(358px,100vw,495px);padding:9px}
  .cart-stage button{padding-inline:11px;font-size:13px}
  .cart-tools [data-action]{width:37px}
- .cart-study:has(#cart-model:not([hidden])) .feature{grid-template-columns:1fr 1fr;gap:12px}
+ .cart-study:has(#cart-viewer:not([hidden])) .feature{grid-template-columns:1fr 1fr;gap:12px}
  .cart-study .picture strong{font-size:13px}
  .wing-pair{grid-template-columns:1fr;gap:12px}
  .wing-spec{display:grid;gap:2px}

@@ -3,7 +3,7 @@
    A small local triangle renderer keeps the viewer usable without WebGL. */
 (() => {
   'use strict';
-  const host = document.querySelector('#cart-model');
+  const host = document.querySelector('#cart-viewer');
   const canvas = host.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
