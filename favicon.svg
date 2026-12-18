@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="MM monogram">
-  <rect x="1.5" y="1.5" width="61" height="61" rx="13" fill="#121212" stroke="#FFD400" stroke-width="3"/>
-  <path d="M10 43V21L20 32L30 21V43 M34 43V21L44 32L54 21V43" fill="none" stroke="#FFD400" stroke-width="5.2" stroke-linecap="square" stroke-linejoin="miter"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="15" fill="#101112"/><g transform="translate(10 32)" fill="#ffcd44"><path d="M0 35 10 1h8l5 19L37 1h9L36 35h-9l5-16-12 15-5-16-5 17zM40 35 50 1h7l4 19L74 1h6l-9 34h-9l4-14-10 13-4-15-4 16z"/></g></svg>

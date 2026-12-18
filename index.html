@@ -3,141 +3,139 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101112">
-  <meta name="description" content="Mohamed Morsy — mechanical engineering portfolio: CAD, design projects, CFD, FEM, and code.">
+  <meta name="theme-color" content="#101113">
   <title>Mohamed Morsy — Mechanical Engineering Portfolio</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--paper:#101112;--ink:#f7f7f2;--muted:#bcbcb4;--line:#393939;--accent:#FFD400;--olive:#FFD400;--cream:#242424;--white:#1b1b1b}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 'DM Sans',Arial,sans-serif}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-    .wrap{width:min(1240px,calc(100% - 64px));margin:auto}.topbar{border-bottom:1px solid var(--line);background:rgba(244,241,233,.94);position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font:700 20px 'Space Grotesk',sans-serif;letter-spacing:-.07em}.navlinks{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.navlinks a{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.navlinks a:hover,.textlink:hover{color:var(--accent)}
-    .hero{padding:68px 0 42px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:stretch}.eyebrow,.kicker{color:var(--accent);font:700 11px 'DM Sans';letter-spacing:.16em;text-transform:uppercase}.hero h1{font:600 clamp(44px,5.4vw,74px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.087em;margin:20px 0 24px;max-width:850px}.hero h1 em{font-style:normal;color:var(--accent)}.hero-sub{font-size:17px;color:#52554e;max-width:580px}.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:29px}.pill{border:1px solid #c9c9bd;padding:8px 12px;border-radius:99px;font-size:12px;font-weight:600}.hero-art{min-height:370px;background:#e5dfd2;position:relative;overflow:hidden;border:1px solid #d7d1c4;display:grid;place-items:center}.hero-art:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#b9b4a444 1px,transparent 1px),linear-gradient(90deg,#b9b4a444 1px,transparent 1px);background-size:28px 28px}.hero-art svg{position:relative;width:90%;max-height:340px}.artlabel{position:absolute;bottom:16px;left:17px;right:17px;font-size:10px;color:#565c51;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between}
-    .section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:26px 0 17px}.section-head h2{font:600 clamp(26px,3vw,41px)/1 'Space Grotesk';letter-spacing:-.055em;margin:0}.count{font:700 12px 'Space Grotesk';color:var(--muted)}.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tile{min-height:223px;border:1px solid var(--line);background:var(--white);padding:21px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,border-color .2s;position:relative;overflow:hidden}.tile:hover{transform:translateY(-4px);border-color:var(--accent)}.tile.dark{background:var(--ink);color:#f5f2e8;border-color:var(--ink)}.tile.olive{background:#dfe2d6}.tile.rust{background:#eadbd2}.tile-number{font:700 12px 'Space Grotesk';opacity:.62}.tile-icon{width:57px;height:57px;display:flex;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:50%;opacity:.82;font:500 22px 'Space Grotesk';letter-spacing:-.08em}.tile h3{font:600 25px/1.08 'Space Grotesk';letter-spacing:-.055em;margin:18px 0 7px}.tile p{color:var(--muted);margin:0;font-size:12px}.tile.dark p{color:#bfc4b9}.arrow{position:absolute;top:18px;right:21px;font-size:19px;color:var(--accent)}.tile.dark .arrow{color:#e9b58e}
-    .work{padding:72px 0 24px}.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.project{background:var(--white);border:1px solid var(--line);overflow:hidden}.project-link{display:block;transition:transform .2s,border-color .2s}.project-link:hover{transform:translateY(-3px);border-color:var(--accent)}.project-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.project-visual{height:225px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#e6e2d7}.project-visual svg{height:82%;max-width:85%}.project-visual.v2{background:#dce0d7}.project-visual.v3{background:#e8dad2}.project-visual.v4{background:#e0e0dc}.project-visual:after{content:'ILLUSTRATIVE DIAGRAM · REPLACE WITH PROJECT IMAGE';position:absolute;bottom:13px;left:18px;font:700 9px 'DM Sans';letter-spacing:.08em;color:#51574c}.project-body{padding:22px}.tag{font:700 10px 'DM Sans';color:var(--accent);text-transform:uppercase;letter-spacing:.12em}.project h3{font:600 23px/1.2 'Space Grotesk';letter-spacing:-.05em;margin:9px 0 7px}.project p{color:var(--muted);font-size:13px;margin:0 0 15px}.project .foot{border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;gap:10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-    .lower{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:56px 0 85px}.panel{padding:28px;border:1px solid var(--line);background:var(--white)}.panel h2{font:600 29px 'Space Grotesk';letter-spacing:-.055em;margin:9px 0 18px}.lineitem{display:flex;justify-content:space-between;gap:15px;padding:14px 0;border-top:1px solid var(--line);font-size:13px}.lineitem b{font-weight:700}.lineitem small{color:var(--muted);text-align:right}.notice{font-size:12px;color:var(--muted);margin-top:15px}.footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:12px}.textlink{font-weight:700;text-decoration:underline;text-underline-offset:4px}.footer-links{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.footer-links a{white-space:nowrap}
-    @media(max-width:940px){.hero{grid-template-columns:1fr}.hero-art{min-height:240px}.tiles{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.wrap{width:calc(100% - 32px)}.nav{align-items:start;padding:17px 0;flex-direction:column;gap:10px}.navlinks{gap:12px}.hero{padding:42px 0 22px}.hero h1{font-size:clamp(38px,9vw,53px)}.tiles{gap:9px}.tile{padding:16px;min-height:200px}.tile h3{font-size:21px}.project-grid,.lower{grid-template-columns:1fr}.section-head{align-items:center}.project-visual{height:200px}.footer{flex-direction:column;align-items:start}}
-    /* Linked case study retains the original card styling */
-    a.project-link{display:block;color:inherit;text-decoration:none;cursor:pointer}
-    a.project-link:hover{border-color:var(--accent);transform:translateY(-2px);transition:transform .2s,border-color .2s}
-    a.project-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-  .project-visual.photo{background:#f4f1e9}
-.project-visual.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center center}
-.project-visual.photo::after{display:none}
-
-.project-visual.odescent-visual{background:#102438}
-.project-visual.odescent-visual::before{content:"";display:block;position:absolute;inset:-16px;background:url("assets/odescent/14-original-landscape-background.webp") center/cover no-repeat;filter:blur(15px);opacity:.48}
-.project-visual.odescent-visual::after{display:none}
-.project-visual.odescent-visual img{display:block;width:100%;height:100%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
-
-/* Consistent interaction for all linked project cards */
-.project-grid > a.project{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:transform .2s ease,border-color .2s ease}
-.project-grid > a.project:hover{transform:translateY(-3px);border-color:var(--accent)}
-.project-grid > a.project:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-/* Cold Plate: keep the actual COMSOL result visible, without placeholder diagram text */
-.project-visual.v2 img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-.project-visual.v2::after{display:none}
-
-/* Dalhousie-inspired black and gold portfolio palette */
-html{color-scheme:dark}
-body{background:radial-gradient(ellipse at 78% 6%,rgba(255,212,0,.055),transparent 34%),var(--paper)}
-.topbar{background:rgba(16,17,18,.96);border-bottom-color:#494334}
-.logo{color:#f7f7f2}
-.logo:hover,.navlinks a:hover,.textlink:hover{color:var(--accent)}
-.hero-sub,.project p,.lineitem small,.notice,.artlabel,.tile p{color:#bcbcb4}
-.pill{border-color:#524d40;background:#202020}
-.hero-art{background:#1a1a1a;border-color:#51482f}
-.hero-art:before{background-image:linear-gradient(rgba(255,212,0,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(255,212,0,.075) 1px,transparent 1px)}
-.hero-art svg g:first-child>*{stroke:#d2cfbf}
-.hero-art svg g:first-child path[stroke]{stroke:#FFD400}
-.hero-art svg g[fill="#b44d33"]>*{fill:#FFD400}
-.hero-art svg text{fill:#c9c7b9}
-.artlabel{color:#c8c5b3}
-.project,.panel,.tile{background:#1b1b1b;border-color:#444039}
-.project-grid>a.project:hover{border-color:var(--accent);box-shadow:0 10px 30px rgba(0,0,0,.26)}
-.project-visual{background:#262626}
-.project-visual.v2{background:#252525}
-.project-visual.v3{background:#212121}
-.project-visual.v4{background:#26231c}
-.project-visual.v4 svg path{stroke:#e5d294}
-.project-visual:after{color:#d9c976}
-.tile.dark,.tile.olive,.tile.rust{background:#242424;color:var(--ink);border-color:var(--line)}
-.tile.dark p{color:var(--muted)}
-.tile.dark .arrow{color:var(--accent)}
-.lineitem{border-top-color:#414141}
-.footer{border-top-color:#51482f}
-.dal-affiliation{margin:18px 0 20px;padding:19px 20px;border:1px solid #4d452b;background:linear-gradient(110deg,#29291f,#1a1a1a)}
-.dal-affiliation a{display:inline-block;max-width:100%;line-height:0}
-.dal-affiliation img{display:block;width:min(235px,100%);height:auto}
-.dal-affiliation p{font-size:11px;line-height:1.5;margin:12px 0 0;color:#c2beb0}
-@media(max-width:640px){.dal-affiliation{padding:16px}}
-
-
-/* Section separation for completed work and current work */
-.current-projects{padding-top:50px}
-.current-projects .section-head{border-top:1px solid var(--line);padding-top:36px}
-.current-projects .project{border-color:#494332}
-.current-projects .project .foot span:last-child{color:var(--accent)}
-
-/* Full-width section title matching Completed and Current projects */
-.lower > .education-skills-heading{grid-column:1 / -1;margin:0}
-
-/* Education and Certifications panel titles */
-.lower .panel h2.panel-heading-gold{font:700 clamp(23px,2.3vw,27px)/1.2 'Space Grotesk',sans-serif;letter-spacing:-.035em;color:var(--accent);margin:0 0 20px}
-
-/* Future recommendation letters: consistent black-and-gold layout */
-.recommendation-section{padding:5px 0 85px}
-.recommendation-section .section-head{border-top:1px solid var(--line);padding-top:30px;margin:0 0 22px}
-.recommendation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.recommendation-card{min-width:0;min-height:155px;background:var(--white);border:1px solid var(--line);padding:27px 29px;display:flex;flex-direction:column}
-.recommendation-type{color:var(--accent);font:700 10px 'DM Sans',sans-serif;letter-spacing:.16em}
-.recommendation-card h3{font:700 26px/1.2 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:0 0 14px;color:var(--accent)}
-.recommendation-card p{color:var(--muted);font-size:13px;max-width:470px;margin:0;line-height:1.65}
-.recommendation-state{color:var(--accent);font:600 11px 'DM Sans',sans-serif;letter-spacing:.03em;margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
-@media(max-width:640px){.recommendation-grid{grid-template-columns:1fr}.recommendation-card{min-height:190px;padding:24px}.recommendation-section{padding-bottom:55px}}
-
-/* Rear-wing portfolio project thumbnail */
-.project-visual.rearwing-visual{background:#161717}
-.project-visual.rearwing-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-.project-visual.rearwing-visual::after{display:none}
-</style>
+  <meta name="description" content="Dalhousie mechanical engineering student Mohamed Morsy’s work in adaptive sports equipment, thermal design, rocket dynamics and race car aerodynamics.">
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preload" href="assets/studio/display.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="portfolio.css">
+  <script defer src="portfolio.js"></script>
 </head>
-<body>
-  <header class="topbar"><nav class="wrap nav" aria-label="Main navigation"><a href="#home" class="logo">MOHAMED MORSY</a><div class="navlinks"><a href="#projects">Completed</a><a href="#current-projects">Current</a><a href="#credentials">Education</a><a href="#recommendation-letters">Letters</a><a href="#contact">Contact</a></div></nav></header>
-  <main id="home" class="wrap">
-    <section class="hero" aria-labelledby="intro-title"><div><div class="eyebrow">MOHAMED MORSY · DALHOUSIE UNIVERSITY</div><h1 id="intro-title">Mechanical Engineering<br><em>Portfolio.</em></h1><p class="hero-sub">CAD Design · Coding Projects · CFD · FEM · Engineering Projects</p><div class="meta"><span class="pill">Graduating April 2027 (expected)</span><span class="pill">SolidWorks</span><span class="pill">Open to opportunities</span></div></div><div class="hero-art" aria-label="Abstract technical line drawing of a mechanical assembly"><svg viewBox="0 0 460 330" role="img" aria-label="Decorative mechanical concept illustration"><g fill="none" stroke="#383b35" stroke-linecap="round" stroke-linejoin="round"><path d="M89 104 226 48 373 102 239 161Z" stroke-width="2.5"/><path d="M89 104v101l150 66V161M373 102v103l-134 66" stroke-width="2.5"/><path d="M117 119v70l119 51M343 120v67l-104 45" stroke-width="1.4"/><path d="M173 70v68l-35 16v56M295 74v69l35 15v58" stroke-dasharray="6 5"/><ellipse cx="239" cy="160" rx="41" ry="17" stroke-width="2"/><path d="M198 160v44c0 10 18 20 41 20s41-10 41-20v-44" stroke-width="2"/><ellipse cx="239" cy="204" rx="41" ry="17"/><path d="M65 270h338M61 48v223M400 48v223" stroke="#b44d33" stroke-width="1" stroke-dasharray="5 8"/></g><g fill="#b44d33"><circle cx="89" cy="104" r="5"/><circle cx="373" cy="102" r="5"/><circle cx="239" cy="271" r="5"/></g><g fill="#656a60" font-family="Arial" font-size="10"><text x="72" y="40">ISOMETRIC / DESIGN STUDY</text><text x="313" y="298">01 — MODEL</text></g></svg><div class="artlabel"><span>Engineering · CAD · Simulation</span><span>Portfolio / 01</span></div></div></section>
-    <section id="projects" class="work" aria-labelledby="projects-heading"><div class="section-head"><h2 id="projects-heading">Completed projects</h2></div><div class="project-grid">
-      <a class="project project-link" href="projects/cart-stabilization.html" aria-label="View Pamela LeJean adaptive athletics cart stabilization project"><div class="project-visual photo"><img src="assets/cart-stabilization/pamela-lejean-athlete.jpg" alt="Pamela LeJean competing in seated athletics" loading="lazy"></div><div class="project-body"><div class="tag">SolidWorks · Mechanical Design</div><h3>Adaptive Athletics Cart Stabilization</h3><p>Independently modelled a removable support system in SolidWorks. Virtual design; not physically tested.</p><div class="foot"><span>CAD &amp; stability</span><span>View Project 01 ↗</span></div></div></a>
-      <a class="project project-link" href="projects/microchip-cooling.html" aria-label="View Cold Plate Design and CFD Analysis project"><div class="project-visual v2"><img src="assets/microchip-cooling/15-final-isometric-result.png" alt="Final COMSOL simulation of the cold plate with heat sinks" loading="lazy"></div><div class="project-body"><div class="tag">COMSOL · Thermal Analysis</div><h3>Cold Plate Design &amp; CFD Analysis</h3><p>COMSOL cold-plate optimization, finned heat sinks, mesh analysis, and coolant-flow simulation.</p><div class="foot"><span>Thermal / CFD</span><span>Project 02 ↗</span></div></div></a>
-      <a class="project project-link" href="projects/odescent.html" aria-label="View ODEscent rocket booster landing simulator project"><div class="project-visual v3 odescent-visual"><img src="assets/odescent/14-original-landscape-background.webp" alt="Original planetary landscape artwork used as the ODEscent rocket landing game background" loading="lazy"></div><div class="project-body"><div class="tag">MATLAB · Arduino · Numerical Methods</div><h3>ODEscent — Rocket Landing Simulator</h3><p>Physics-based rocket booster landing game using RK4 numerical integration, Arduino controls, and real-time MATLAB graphics.</p><div class="foot"><span>Dynamics / Embedded Systems</span><span>View Project 03 ↗</span></div></div></a>
-      <a class="project project-link" href="projects/rear-wing-cfd.html" aria-label="View Race Car Rear Wing CFD Optimization project"><div class="project-visual rearwing-visual"><img src="assets/rear-wing-cfd/rear-wing-cover.svg" alt="Documented three-element race car rear wing schematic for configuration 1C" loading="lazy"></div><div class="project-body"><div class="tag">ANSYS Fluent · Aerodynamics · CFD</div><h3>Race Car Rear Wing CFD Optimization</h3><p>Three NACA wing configurations tested at 350 km/h, including mesh studies, benchmark comparison, and aerodynamic-efficiency optimization.</p><div class="foot"><span>Vehicle Aerodynamics</span><span>View Project 04 ↗</span></div></div></a>
-    </div></section>
-    <section id="current-projects" class="work current-projects" aria-labelledby="current-projects-heading"><div class="section-head"><h2 id="current-projects-heading">Current projects</h2></div><div class="project-grid">
-      <article class="project"><div class="project-visual v3"><svg viewBox="0 0 430 210" fill="none" stroke="#4a4a43" stroke-width="3"><rect x="120" y="52" width="190" height="116" rx="12"/><rect x="150" y="83" width="85" height="57" rx="5"/><circle cx="275" cy="110" r="21"/><path d="M120 82H75V47h-20M120 138H77v36H52M310 108h45v-41h22" stroke="#b44d33" stroke-width="5"/><path d="M159 62v-18m22 18V44m22 18V44m22 18V44"/></svg></div><div class="project-body"><div class="tag">Product Development · Design Refinement</div><h3>PM2.5 Collector</h3><p>Design improvement project involving prototype concepts and pump/battery research.</p><div class="foot"><span>Design refinement</span><span>In development</span></div></div></article>
-      <article class="project"><div class="project-visual v4"><svg viewBox="0 0 430 210"><defs><linearGradient id="temp" x1="0" x2="1"><stop stop-color="#e9d3b1"/><stop offset=".5" stop-color="#a9ae8a"/><stop offset="1" stop-color="#ad5138"/></linearGradient></defs><rect x="85" y="35" width="260" height="140" fill="url(#temp)"/><g stroke="#f5f0e4" opacity=".75"><path d="M111 35v140M137 35v140M163 35v140M189 35v140M215 35v140M241 35v140M267 35v140M293 35v140M319 35v140M85 58h260M85 81h260M85 104h260M85 127h260M85 150h260"/></g></svg></div><div class="project-body"><div class="tag">Numerical Methods · CFD Coursework</div><h3>Computational Heat Transfer</h3><p>Numerical modelling and thermal analysis coursework. Detailed code and results to be added.</p><div class="foot"><span>Numerical analysis</span><span>Details forthcoming</span></div></div></article>
-    </div></section>
-    <section class="lower" aria-labelledby="education-skills-heading"><div class="section-head education-skills-heading"><h2 id="education-skills-heading">Education &amp; Certifications</h2></div><div id="credentials" class="panel"><h2 class="panel-heading-gold">Education</h2><div class="dal-affiliation"><a href="https://www.dal.ca/" target="_blank" rel="noopener noreferrer" aria-label="Dalhousie University website"><img src="https://www.dal.ca/content/dam/www/cmc-content-admin/brand/dal-logo-horizontal-white.png.lt_adb3a7e6430c5d749368a5303652745a.res/dal-logo-horizontal-white.png" alt="Dalhousie University official white horizontal logo" loading="lazy"></a><p>Education at Dalhousie University · Independent student portfolio</p></div><div class="lineitem"><b>BEng · Mechanical Engineering</b><small>Dalhousie · Expected Apr 2027</small></div><div class="lineitem"><b>Biomedical Engineering Certificate</b><small>In progress</small></div><div class="lineitem"><b>Diploma in Engineering</b><small>Dalhousie · 2018</small></div></div><div class="panel"><h2 class="panel-heading-gold">Certifications</h2><div id="coding" class="lineitem"><b>MATLAB / numerical analysis</b><small>Project materials being prepared</small></div><div class="lineitem"><b>CFD / thermal modelling</b><small>Project materials being prepared</small></div><div id="fem" class="lineitem"><b>FEM / structural analysis</b><small>Examples to be added</small></div><div class="lineitem"><b>SolidWorks drawings</b><small>Drawing gallery coming soon</small></div><p class="notice">Only completed work and earned credentials will be presented as such. Actual project images will replace the concept diagrams.</p></div></section>
-    <section id="recommendation-letters" class="recommendation-section" aria-labelledby="recommendation-heading">
-      <div class="section-head"><h2 id="recommendation-heading">Recommendation Letters</h2></div>
-      <div class="recommendation-grid">
-        <div class="recommendation-card">
-          
-          <h3>Academic</h3>
-          <p>Recommendation letters from academic referees can be featured here after permission to share them has been confirmed.</p>
-          
-        </div>
-        <div class="recommendation-card">
-          
-          <h3>Professional</h3>
-          <p>Approved recommendation letters from supervisors or project collaborators can be presented here.</p>
-          
-        </div>
+<body id="home" class="landing">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="logo" aria-label="Mohamed Morsy home" href="#home"><svg viewBox="0 0 80 36" width="62" height="32" fill="currentColor" aria-hidden="true"><path d="M0 35 10 1h8l5 19L37 1h9L36 35h-9l5-16-12 15-5-16-5 17zM40 35 50 1h7l4 19L74 1h6l-9 34h-9l4-14-10 13-4-15-4 16z"/></svg></a>
+      <div class="navlinks" id="navigation"><a href="#projects">Projects</a><a href="#current-projects">In progress</a><a href="#credentials">Education</a></div>
+      <a class="reach" href="#contact">Contact <svg class="icon icon-up-right" width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button class="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon icon-menu" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg><svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </nav>
+  </header>
+
+<main id="main">
+ <section class="intro wrap" aria-labelledby="name">
+  <div class="intro-copy">
+    <p class="label">Mechanical engineering portfolio</p>
+    <h1 id="name">Mohamed<br>Morsy<span>.</span></h1>
+    <p class="intro-text">Mechanical engineering student at <strong>Dalhousie University</strong> working on adaptive sports equipment, electronics cooling and race car aerodynamics.</p>
+    <div class="actions">
+      <a class="primary" href="#projects">View projects <svg class="icon icon-down" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+      <a class="link" href="https://www.linkedin.com/in/mohamed-morsy-aa0553168/" target="_blank" rel="noopener">LinkedIn <svg class="icon icon-up-right" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </div>
+  </div>
+  <figure class="model" id="cold-plate">
+    <div class="stage" role="img" aria-label="Concept illustration of the water-cooled plate. Three chips sit above two copper fin arrays inside the coolant housing.">
+      <img width="1440" height="1080" src="assets/studio/body.webp" class="housing" alt="" fetchpriority="high">
+      <svg viewBox="0 0 960 720" class="guides" aria-hidden="true" fill="none" stroke="#efc865" stroke-dasharray="5 5" stroke-width="1.35"><path d="M166 235v260"/><path d="M334 332v260"/><path d="M626 74v249"/><path d="M794 162v249"/></svg>
+      <img width="1440" height="1080" src="assets/studio/core.webp" class="fins" alt="" fetchpriority="high">
+      <img width="1440" height="1080" src="assets/studio/lid.webp" class="lid" alt="" fetchpriority="high">
+      <img width="1440" height="1080" src="assets/studio/bolts.webp" class="bolts" alt="">
+      <img width="1440" height="1080" src="assets/studio/assembled.webp" class="assembled" alt="">
+      <svg class="notes" viewBox="0 0 960 720" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M370 222 245 98H40M672 387l169 177h107M167 610l-90-90H5"/></g>
+        <g fill="currentColor" stroke="#121315" stroke-width="2"><circle cx="370" cy="222" r="6.5"/><circle cx="672" cy="387" r="6.5"/><circle cx="167" cy="610" r="6.5"/></g>
+        <g fill="#ebebea"><text x="40" y="83">Silicon chips</text><text x="948" y="590" text-anchor="end">Copper fins</text><text x="5" y="505">Port</text></g>
+      </svg>
+    </div>
+    <figcaption><a href="projects/microchip-cooling.html">Cold plate concept <svg class="icon icon-up-right" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button type="button" class="assemble" hidden><svg class="icon icon-layers" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Assemble</span></button>
+    </figcaption>
+  </figure>
+ </section>
+ <section id="projects" class="block wrap" aria-labelledby="completed">
+  <div class="section-title">
+    <h2 id="completed">Completed projects</h2>
+    <div class="switch" role="group" aria-label="Project layout" hidden>
+      <button type="button" title="Grid view" aria-label="Grid view" aria-pressed="true"><svg class="icon icon-grid" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
+      <button type="button" title="List view" aria-label="List view" aria-pressed="false"><svg class="icon icon-list" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+    </div>
+  </div>
+  <div class="work-grid">
+    <a class="work-card cart-stabilization" href="projects/cart-stabilization.html">
+      <div class="cover"><img src="assets/cart-stabilization/pamela-lejean-athlete.jpg" alt="Pamela LeJean competing in seated athletics" ></div>
+      <div class="summary">
+        <p class="label">Mechanical design &nbsp;/&nbsp; SolidWorks</p>
+        <h3>Cart stabilizer for Pamela LeJean<svg class="icon icon-up-right" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></h3>
+        <p>A removable support system designed in SolidWorks to steady an adaptive athletics cart where straps can’t be used.</p>
       </div>
-    </section>
-  </main>
-  <footer id="contact" class="footer wrap"><span>© <span id="year">2026</span> Mohamed Morsy · Mechanical Engineering Portfolio</span><div class="footer-links"><a class="textlink" href="mailto:m.morsy@dal.ca" aria-label="Email Mohamed Morsy">m.morsy@dal.ca</a><a class="textlink" href="tel:+19024834639" aria-label="Call Mohamed Morsy">902-483-4639</a><a class="textlink" href="https://www.linkedin.com/in/mohamed-morsy-aa0553168/" target="_blank" rel="noopener noreferrer" aria-label="Mohamed Morsy on LinkedIn">LinkedIn ↗</a> <a class="textlink" href="https://github.com/Mohamed-M-I-A-Morsy" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
-  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+    </a>
+    <a class="work-card microchip-cooling" href="projects/microchip-cooling.html">
+      <div class="cover"><img src="assets/microchip-cooling/15-final-isometric-result.png" alt="Isometric COMSOL visualization of the final cold plate" ></div>
+      <div class="summary">
+        <p class="label">Heat transfer &nbsp;/&nbsp; COMSOL</p>
+        <h3>Microchip cold plate<svg class="icon icon-up-right" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></h3>
+        <p>Copper fins and a flow-directing wedge kept three chips below 85 °C in simulation, with a 48 Pa pressure drop against a 65 Pa limit.</p>
+      </div>
+    </a>
+    <a class="work-card odescent" href="projects/odescent.html">
+      <div class="cover"><img src="assets/odescent/14-original-landscape-background.webp" alt="Planetary landscape from ODEscent" loading="lazy"></div>
+      <div class="summary">
+        <p class="label">Dynamics &nbsp;/&nbsp; MATLAB + Arduino</p>
+        <h3>ODEscent rocket landing simulator<svg class="icon icon-up-right" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></h3>
+        <p>A joystick and rotary control steer a simulated rocket in MATLAB. A fourth-order Runge–Kutta solver updates six motion variables at each step.</p>
+      </div>
+    </a>
+    <a class="work-card rear-wing-cfd" href="projects/rear-wing-cfd.html">
+      <div class="cover"><img src="assets/studio/wing.svg" alt="Three inverted NACA airfoils with illustrative flow lines" loading="lazy"></div>
+      <div class="summary">
+        <p class="label">Aerodynamics &nbsp;/&nbsp; ANSYS Fluent</p>
+        <h3>Race car rear wing<svg class="icon icon-up-right" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></h3>
+        <p>Of three wing configurations simulated at 350 km/h, design 1C achieved the highest downforce-to-drag ratio at 43.97.</p>
+      </div>
+    </a>
+  </div>
+ </section>
+ <section id="current-projects" class="block wrap" aria-labelledby="current">
+  <div class="section-title"><h2 id="current">Current projects</h2></div>
+  <div class="in-progress">
+    <article>
+      <svg viewBox="0 0 56 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.55"><path d="M3 22h11v-6h7v16h-7v-6H3m50-4H42v-6h-7v16h7v-6h11M21 12h14v24H21zM28 12V7m-4 0h8M28 36v5m-4 0h8"/><path d="M27 16c-6 7 7 8 0 16" stroke-width="2"/></g></svg>
+      <div><p class="label">Wearable instrumentation</p><h3>PM2.5 collector</h3>
+      <p>Comparing pumps and batteries for a wearable particle sampler that needs steady airflow in a compact housing.</p></div>
+    </article>
+    <article>
+      <svg viewBox="0 0 56 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11h46v26H5zM5 24h46M16 11v26m12-26v26m12-26v26M5 17h46M5 31h46" opacity=".5"/><path d="M4 21C10 5 18 4 27 19S42 46 52 27" stroke-width="2"/></g></svg>
+      <div><p class="label">Numerical methods</p><h3>Computational heat transfer</h3>
+      <p>Modelling temperature distributions and heat flow as part of thermal analysis coursework at Dalhousie.</p></div>
+    </article>
+  </div>
+ </section>
+ <section id="credentials" class="block wrap" aria-labelledby="school">
+  <div class="section-title"><h2 id="school">Education &amp; certifications</h2></div>
+  <div class="education">
+    <div><a href="https://www.dal.ca/" target="_blank" rel="noopener" class="dal"><img src="https://www.dal.ca/content/dam/www/cmc-content-admin/brand/dal-logo-horizontal-white.png.lt_adb3a7e6430c5d749368a5303652745a.res/dal-logo-horizontal-white.png" loading="lazy" alt="Dalhousie University"><span hidden>Dalhousie University</span></a>
+      <p>Halifax, Nova Scotia</p></div>
+    <div class="degrees">
+      <h3 class="label">Education</h3>
+      <p><strong>BEng, Mechanical Engineering</strong><span>Expected April 2027</span></p>
+      <p><strong>Diploma in Engineering</strong><span>2018</span></p>
+      <h3 class="label">Certifications</h3>
+      <p><strong>Biomedical Engineering Certificate</strong><span>In progress</span></p>
+    </div>
+  </div>
+ </section>
+</main>
+<footer class="wrap" id="contact">
+  <div class="contact-row">
+    <div><p class="label">Open to engineering opportunities</p>
+      <a class="email" href="mailto:m.morsy@dal.ca">m.morsy@dal.ca <svg class="icon icon-up-right" width="38" height="38" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </div>
+    <div class="socials">
+      <a href="tel:+19024834639">902-483-4639</a>
+      <a href="https://www.linkedin.com/in/mohamed-morsy-aa0553168/" target="_blank" rel="noopener">LinkedIn <svg class="icon icon-up-right" width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <a href="https://github.com/Mohamed-M-I-A-Morsy" target="_blank" rel="noopener">GitHub <svg class="icon icon-up-right" width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </div>
+  </div>
+  <div class="colophon"><span>© <span id="year">2026</span> Mohamed Morsy</span><a href="#home">Back to top <svg class="icon icon-up" width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></div>
+</footer>
 </body>
 </html>
